@@ -1,5 +1,15 @@
 # 变更记录
 
+## 1.2.0 (2026-12-26)
+
+### 协议变更
+- 开源协议由标准 MIT 变更为 **MIT + NO CLAUDE License (MITNC-1.0)**（见 `LICENSE`），限制将本规范及其实质性部分用于 Anthropic Claude 模型或服务（仅对本版本及后续提交生效）
+
+### Schema
+- 规范版本号与 `$id` 升级至 `1.2`（`https://qodes.cn/schema/survey/v1.2`）
+- 新增顶层 `validationRuleSpec`：用于自然语言描述提交时的内容质量与语义校验规则（如防敷衍、答非所问），有值即在提交时执行，与 `ruleExecutable`、`ruleResultRequired` 解耦
+- 补充 `literalRuleSpec`、`ruleExecutable`、`ruleResultRequired` 的边界说明：明确执行评估规则保存数据时不触发 `validationRuleSpec`，且评估保存流程与校验规则相互独立
+
 ## 1.1.0 (2026-11-25)
 
 ### Schema
@@ -16,7 +26,7 @@
 
 ### Schema
 - 定义问卷标题、描述、问题列表的顶层结构
-- 支持 14 种问题类型：text / textarea / integer / decimal / radio / checkbox / email / phone / date / datetime / yesno / row / column / matrix / grid
+- 支持问题类型：text / textarea / integer / decimal / select / radio / checkbox / email / phone / date / datetime / yesno / row / column / matrix / grid
 - 支持容器嵌套（row / column / grid / matrix）
 - 支持 AI 评估规则配置（literalRuleSpec / ruleExecutable / ruleResultRequired）
 - 支持渐进式填写和随机排序
