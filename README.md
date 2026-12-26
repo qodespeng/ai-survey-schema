@@ -1,5 +1,7 @@
 # 智快问卷定义规范 (AI Survey Schema)
 
+![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0%20(MIT%20%2B%20NO%20CLAUDE)-red.svg)
+
 一套面向 AI 时代的低门槛、可交换问卷 JSON 定义规范（JSON Schema Draft-07），用于结构化问卷与数据收集表单的生成、校验、导入与导出。
 
 它特别适合**不懂专业问卷系统或复杂表单逻辑的普通人**借助 AI 快速制造问卷：用户只需用大白话表达需求，由 AI 按规范自动生成标准问卷结构，省去手动拖拽控件、配置规则和调试格式的繁琐步骤。该规范不仅适用于 **AI•智快问卷**，任何需要通过大模型（LLM）自动生成表单、或实现跨平台问卷数据互通的系统均可直接复用。
@@ -50,4 +52,5 @@
 │   ├── with-script.json        # 包含字段级逻辑校验脚本示例
 │   └── with-settings.json      # 包含运行配置、下拉选择及唯一性校验的 HR 培训报名示例
 ├── CHANGELOG.md                # 版本变更记录
-└── CONTRIBUTING.md             # 贡献与版本发布指南
+├── CONTRIBUTING.md             # 贡献与版本发布指南
+└── LICENSE                     # MIT + NO CLAUDE License (MITNC-1.0)
