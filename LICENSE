@@ -1,4 +1,4 @@
-MIT License
+MIT + NO CLAUDE License (MITNC-1.0)
 
 Copyright (c) 2026 qodespeng
 
@@ -9,8 +9,15 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+2. NO CLAUDE RESTRICTION: Neither the Software nor any substantial portion of it
+   may be used with, processed by, submitted to, or used to train, fine-tune,
+   evaluate, or prompt Anthropic's Claude models or services (including but not
+   limited to the Claude API, Claude.ai, Claude Code, or any derivative or
+   rebranded service provided by Anthropic). Any use in violation of this
+   condition automatically terminates all rights granted under this License.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
