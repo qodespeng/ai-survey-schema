@@ -1,14 +1,14 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://qodes.cn/schema/survey/v1.1",
+  "$id": "https://qodes.cn/schema/survey/v1.2",
   "title": "智快问卷定义规范",
   "description": "用于描述问卷结构的可交换 JSON 格式，支持导入导出，不限于智快问卷使用。",
   "type": "object",
   "properties": {
     "schemaVersion": {
       "type": "string",
-      "const": "1.1",
-      "description": "规范版本号，当前为 1.1"
+      "const": "1.2",
+      "description": "规范版本号，当前为 1.2"
     },
     "title": {
       "type": "string",
@@ -30,17 +30,21 @@
     },
     "literalRuleSpec": {
       "type": "string",
-      "description": "自然语言描述的数据评估规则，规则可以描述数据之间的校验逻辑，也可以是逻辑计算，或其他可用于对数据进行评估的内容。大模型将阅读并执行评估。此规则也可能只是问卷/表单的描述，不涉及到需要根据填报数据评估的内容。此内容以纯文本展示，应做好换行等文本格式化。如果声明将AI评估结果放入某个字段，则默认情况下该字段为只读字段（readOnly=true）"
+      "description": "自然语言描述的数据评估规则，可用于逻辑计算、评级定档或其他对填报数据进行综合评估的内容。大模型将阅读并执行评估。此规则也可能只是问卷/表单的描述，不涉及到需要根据填报数据评估的内容。此内容以纯文本展示，应做好换行等文本格式化。如果声明将AI评估结果放入某个字段，则默认情况下该字段为只读字段（readOnly=true）。注意：执行评估规则保存数据时，不会执行校验规则（validationRuleSpec）。"
     },
     "ruleExecutable": {
       "type": "boolean",
-      "description": "该规则是否可由 AI 执行评估。若为 false，则按钮仅展示规则文本，不调用 AI。",
+      "description": "仅决定数据评估规则是否可由 AI 执行评估。若为 false，则按钮仅展示规则文本，不调用 AI。该字段仅对literalRuleSpec有效，跟validationRuleSpec无关",
       "default": false
     },
     "ruleResultRequired": {
       "type": "boolean",
-      "description": "问卷提交时是否必须经过 AI 评估，并将评估结果保存。若为 true，则用户只能点击 AI 评估按钮提交；否则用户可以选择直接提交而不由 AI 评估。此属性为 true 时要求 ruleExecutable 为 true，且 literalRuleSpec 非空。",
+      "description": "仅决定问卷提交时是否必须经过 AI 评估（即执行数据数据评估规则literalRuleSpec），并将评估结果保存。若为 true，则用户只能点击 AI 评估按钮提交；否则用户可以选择直接提交而不由 AI 评估。此属性为 true 时要求 ruleExecutable 为 true，且 literalRuleSpec 非空。该字段仅对literalRuleSpec有效，跟validationRuleSpec无关",
       "default": false
+    },
+    "validationRuleSpec": {
+      "type": "string",
+      "description": "自然语言描述的数据校验规则，用于定义问卷中各问题（尤其是 text、textarea 等文本输入控件）应满足的内容质量与语义合理性条件，防止填报者随意乱填、敷衍凑数或答非所问。未设置或为空时不执行 AI 校验；执行评估规则保存数据时，也不会执行校验规则。常规的必填（required）、最大长度（maxLen）、数值大小及条件显隐等仍由问题属性与逻辑脚本处理。此内容以纯文本展示，应做好换行等文本格式化。该字段有值就会在提交数据时执行，跟ruleExecutable和ruleResultRequired字段无关！"
     },
     "progressiveMode": {
       "type": "boolean",
@@ -163,7 +167,7 @@
             "matrix",
             "grid"
           ],
-          "description": "问题类型。基础输入型：text/textarea/integer/decimal/email/phone/date/datetime；选择型：select/radio/checkbox/yesno；容器型：row（单行容器，子控件显示在一行内）/column（多行容器，子控件逐行显示）/grid（表格容器，子控件顺序显示在表格单元格内）/matrix（矩阵，子控件类型仅支持 radio/checkbox，且选项统一使用 matrix 控件的 options）。yesno 类型默认均为未选中（no 值）状态，不建议设置为必填字段。select在移动设备上不是很好，因此如果选项少于10个以上应优先选择radio"
+          "description": "问题类型。基础输入型：text/textarea/integer/decimal/email/phone/date/datetime；选择型：select/radio/checkbox/yesno；容器型：row（单行容器，子控件显示在一行内）/column（多行容器，子控件逐行显示）/grid（表格容器，子控件顺序显示在表格单元格内）/matrix（矩阵，子控件类型仅支持 radio/checkbox，且选项统一使用 matrix 控件的 options）。yesno 类型默认均为未选中（no 值）状态，不建议设置为必填字段。select在移动设备上不是很好，因此如果选项少于10个以上上应优先选择radio"
         },
         "id": {
           "type": "string",
@@ -207,7 +211,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 1024,
-          "description": "输入框内允许输入内容的最大长度。用于 text/integer/decimal/email/phone等输入类型。integer/decimal等数字类型的maxLen不能大于18。对容器类型和 date/datetime/yesno等字段无意义。"
+          "description": "输入框内允许输入内容的最大长度。用于 text/integer/decimal/email/phone等输入类型。integer/ decimal等数字类型的maxLen不能大于18。对容器类型和 date/datetime/yesno等字段无意义。"
         },
         "children": {
           "type": "array",
